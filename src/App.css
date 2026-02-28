@@ -1,0 +1,248 @@
+/* Dashboard.css */
+
+/* Page background */
+body {
+    background-color: #f7f9fc; /* soft light background */
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Center main container */
+.main-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Heading */
+.main-container h2.main-title {
+    text-align: center;
+    color: #1a237e; /* deep blue */
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+/* Create blog button */
+.btn-add {
+    display: inline-block; /* wraps content */
+    width: auto;           /* ensures it doesn't stretch */
+    text-align: center;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #42a5f5, #478ed1);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+
+.btn-add:hover {
+    background: linear-gradient(135deg, #478ed1, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* Grid layout for posts */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Blog post card */
+.blog-card {
+    background-color: #f1f5f9; /* soft card background */
+    border-radius: 12px;
+    border: 1px solid #cfd8e3;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Post title */
+.blog-card h3 {
+    color: #0d47a1; /* vibrant blue for titles */
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+/* Post excerpt */
+.blog-card p {
+    color: #374151; /* dark gray for text */
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* Optional meta (author/date) */
+.blog-card .meta {
+    font-size: 0.85rem;
+    color: #607d8b; /* muted text for metadata */
+    margin-top: 10px;
+}
+
+
+
+/*............................................Create form...........................................*/
+/* Form container */
+.create-form-container {
+  max-width: 600px;           /* limit how wide the form can grow */
+  margin: 0 auto;             /* center it horizontally */
+  background-color: #ffffff;  /* optional: give it a clean background */
+  padding: 30px;              /* add breathing room */
+  border-radius: 10px;        /* smooth corners */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1); /* subtle depth */
+}
+
+.create-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Labels */
+.create-form-container label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 5px;
+}
+
+/* Inputs */
+.create-form-container input,
+.create-form-container textarea,
+.create-form-container select {
+  padding: 10px 12px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Textarea for content */
+.create-form-container textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Input focus effect */
+.create-form-container input:focus,
+.create-form-container textarea:focus,
+.create-form-container select:focus {
+  border-color: #4da6ff;
+  box-shadow: 0 0 5px rgba(77, 166, 255, 0.5);
+}
+
+/* Hover effect for button */
+.create-form-container .btn-submit:hover {
+  background: linear-gradient(135deg, #478ed1, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/*.............................................Upload image section..............................................*/
+.file-upload-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* Hide the default input field */
+.file-upload-container input[type="file"] {
+  display: none;
+}
+
+/* Stylish label acting as the upload button */
+.file-label {
+  all: unset;
+  background: linear-gradient(135deg, #42a5f5, #478ed1);
+  color: white !important;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+.file-label:hover {
+  background: linear-gradient(135deg, #5eb8f9, #5a99d8);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+  
+}
+
+/* File name styling */
+.file-name {
+  font-size: 14px;
+  color: #444;
+  font-style: italic;
+}
+
+
+
+
+/*..........................................Styles for card component................................................................*/
+.card {
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden; /* ensures image corners follow the border-radius */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  
+  width: 288px; /* fixed card width */
+
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* keeps proportions while cropping if needed */
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  color: #1a237e; /* deep blue */
+  margin: 15px 0px 8px 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #607d8b; /* muted gray */
+  margin: 15px 0px 8px 10px;
+}
+
+
+
+.action-button {
+  margin-left: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.action-button:hover {
+  transform: scale(1.1);
+  background-color: rgba(255, 0, 0, 0.1);
+}
