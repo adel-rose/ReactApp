@@ -11,11 +11,11 @@ export default function CreateBlog() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [blogPost, setBlogPost] = useState({
-    title: "",
-    content: "",
-    author: "",
-    image: "",
-    category: "",
+    Title: "",
+    YearOfRelease: "",
+    Price: "",
+    DiscountedPrice: "",
+    Genre: [],
   });
 
   // Event handler to set parts of the blogPost state as the data is entered in the fields
@@ -31,13 +31,14 @@ export default function CreateBlog() {
     const formData = new FormData();
 
     // Append text fields
-    formData.append("title", blogPost.title);
-    formData.append("content", blogPost.content);
-    formData.append("author", blogPost.author);
-    formData.append("category", blogPost.category);
+    formData.append("Title", blogPost.Title);
+    formData.append("YearOfRelease", blogPost.YearOfRelease);
+    formData.append("Price", blogPost.Price);
+    formData.append("DiscountedPrice", blogPost.DiscountedPrice);
+    formData.append("Genre", blogPost.Genre);
 
     // Append file
-    formData.append("image", selectedFile); // selectedFile = e.target.files[0]
+    formData.append("ImageUrl", selectedFile); // selectedFile = e.target.files[0]
 
     setIsLoading(true);
 
@@ -61,18 +62,23 @@ export default function CreateBlog() {
 
       <div className="create-form-container">
         <form onSubmit={handleFormSubmission}>
-          <label htmlFor="title">Title</label>
+          <label htmlFor="Title">Title</label>
           <input
             type="text"
-            id="title"
-            name="title"
+            id="Title"
+            name="Title"
             onChange={handleFormInput}
           />
 
-          <label htmlFor="content">Content</label>
-          <textarea id="content" name="content" onChange={handleFormInput} />
+          <label htmlFor="content">YearOfRelease</label>
+          <input
+              type="text"
+              id="YearOfRelease"
+              name="YearOfRelease"
+              onChange={handleFormInput}
+          />
 
-          <label htmlFor="author">Author</label>
+          <label htmlFor="author">Title</label>
           <input
             type="text"
             id="author"
@@ -80,14 +86,15 @@ export default function CreateBlog() {
             onChange={handleFormInput}
           />
 
-          <label htmlFor="category">Category</label>
+          <label htmlFor="category">Price</label>
           <input
-            type="text"
-            id="category"
-            name="category"
+            type="number"
+            id="Price"
+            name="Price"
             onChange={handleFormInput}
           />
-
+          
+          
           <div className="file-upload-container">
             <label htmlFor="image" className="file-label">
               Choose an image

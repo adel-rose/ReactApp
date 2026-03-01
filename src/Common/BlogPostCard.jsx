@@ -1,10 +1,8 @@
-import EditButton from "./Buttons/EditButton"
-import DeleteButton from "./Buttons/DeleteButton"
+import EditButton from "../Buttons/EditButton"
+import DeleteButton from "../Buttons/DeleteButton"
 
 function BlogPostCard({ id, imageSrc, title, author }){
-
     
-
     return(
         <div className="card">
             <img id="blog-post-thumbnail" src={imageSrc}></img>
